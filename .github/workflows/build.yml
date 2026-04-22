@@ -1,0 +1,16 @@
+name: Build Windows EXE
+on: push
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: msys2/setup-msys2@v2
+        with:
+          install: mingw-w64-x86_64-gcc
+      - shell: msys2 {0}
+        run: gcc -o mcxyzn.exe mcxyzn_fixed.c -lm -fopenmp -O3
+      - uses: actions/upload-artifact@v3
+        with:
+          name: mcxyzn-windows
+          path: mcxyzn.exe
